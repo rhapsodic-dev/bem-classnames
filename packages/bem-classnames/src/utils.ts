@@ -146,22 +146,22 @@ export function getClassNameFromStringSettings(
     return getClassName(base, normalizedSettings, stringProp.value);
   }
 
-  if (typeof normalizedSettings === 'object') {
-    const modifierFromSettings = normalizedSettings.modifier ?? stringProp.modifier;
-    const variants = normalizedSettings.variants;
-    const valueFromSettings = variants?.[stringProp.value];
-    const hasVariant = variants ? Object.keys(variants).includes(stringProp.value) : false;
+  if (typeof normalizedSettings !== 'object') return;
 
-    if (
-      valueFromSettings === undefined
-      && hasVariant
-    ) {
-      // A matched variant with `undefined` is an explicit opt-out for this value.
-      return;
-    }
+  const modifierFromSettings = normalizedSettings.modifier ?? stringProp.modifier;
+  const variants = normalizedSettings.variants;
+  const valueFromSettings = variants?.[stringProp.value];
+  const hasVariant = Object.keys(variants ?? {}).includes(stringProp.value);
 
-    return getClassName(base, modifierFromSettings, valueFromSettings ?? stringProp.value);
+  if (
+    valueFromSettings === undefined
+    && hasVariant
+  ) {
+    // A matched variant with `undefined` is an explicit opt-out for this value.
+    return;
   }
+
+  return getClassName(base, modifierFromSettings, valueFromSettings ?? stringProp.value);
 }
 
 export function getBooleanModifierSettings<T>(
