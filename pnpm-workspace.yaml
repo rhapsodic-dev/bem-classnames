@@ -4,7 +4,7 @@ packages:
 
 catalogs:
   build:
-    tsdown: ^0.23.8
+    tsdown: ^0.23.11
   hooks:
     '@commitlint/cli': ^21.3.0
     '@commitlint/config-conventional': ^21.3.0
@@ -12,7 +12,7 @@ catalogs:
     simple-git-hooks: ^2.14.0
   lint:
     '@rhapsodic/eslint-config': ^7.0.0
-    eslint: ^10.16.0
+    eslint: ^10.17.0
   release:
     bumpp: ^12.3.0
   test:
@@ -22,10 +22,10 @@ catalogs:
   types:
     typescript: ~6.0.3
   vue:
-    '@vitejs/plugin-vue': ^6.1.1
-    vite: ^8.4.1
-    vue: ^3.5.47
-    vue-tsc: ^3.4.1
+    '@vitejs/plugin-vue': ^6.1.2
+    vite: ^8.4.4
+    vue: ^3.5.48
+    vue-tsc: ^3.4.3
 
 allowBuilds:
   esbuild: true
